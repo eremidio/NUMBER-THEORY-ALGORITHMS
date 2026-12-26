@@ -26,6 +26,7 @@ PARA MAIORES INFORMAÇÕES: https://www.sciencedirect.com/science/article/pii/S0
 #include"prime_power_detection.h"
 #include"binary_jacobi_symbol.h"
 #include"mod_bin_exponentiation.h"
+#include<time.h>
 
 
 //CONSTANTES GLOBAIS
@@ -141,7 +142,7 @@ bool trial_division(int64_t n, int64_t minimum){
 void set_frobenius_parameters(int64_t n, int64_t* b, int64_t* c){
 
   //Variáveis locais
-  int64_t b_=1, c_=1, D=0;
+  int64_t b_=(2+rand()%n), c_=(1+rand()%100), D=0;
 
   //Procedimentos
     //Escolhendo um valor de c tal que (-c|n)=1
@@ -166,6 +167,9 @@ void set_frobenius_parameters(int64_t n, int64_t* b, int64_t* c){
 
 //Função que implementa o teste de primalidade de Fröbenius em corpos finitos
 bool quadratic_frobenius_test(int64_t n){
+
+  //Semente para geração de números aleatórios
+  srand(time(NULL));
 
   //Casos bases
   if(n<2) return false;
